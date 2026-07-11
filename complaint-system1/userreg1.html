@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="main.css">
+   <style>
+      .navbar-brand {
+         color: #000000;
+         font-size: 34px;
+         font-weight: bold;
+      }
+
+      .forumm #span {
+         display: inline-block;
+         width: 30%;
+      }
+
+      .forumm input {
+         display: inline-block;
+         width: 65%;
+      }
+
+	  body {
+  		 width: 100%;
+  		 height: 100%;
+  		 background-image: url('images/2.jpg');
+  		 background-size: cover;
+		 background-repeat: no-repeat;
+		 background-attachment: fixed; 
+  		 background-position: center center; 
+   	 	 position: relative;
+   		 overflow-x: hidden; 
+	}	
+      .container {
+         background: white;
+         margin-top: 100px;
+         border-radius: 10px;
+         width: 40%; 
+         margin-left: auto;
+         margin-right: auto;
+         padding: 20px;
+      }
+
+      .container h3 {
+         border-bottom: 2px solid #c0c0c0;
+         text-align: center;
+         padding-bottom: 7px;
+      }
+   </style>
+</head>
+<body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <a class="navbar-brand" href="index.html">San Simon Pampanga Blotter App</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+         <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+         <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+               <a class="nav-link" href="userlogin1.html">User Login</a>
+            </li>
+            <li class="nav-item">
+               <a class="nav-link" href="userreg1.html">User Registration</a>
+            </li>
+            <li class="nav-item">
+               <a class="nav-link" href="adminlogin1.html">ADMIN</a>
+            </li>
+            <li class="nav-item">
+               <a class="nav-link" href="history.html">History</a>
+            </li>
+         </ul>
+      </div>
+   </nav>
+   <div class="container">
+      <h3>User Registration</h3>
+      <form onsubmit="myfun()" class="forumm" method="post" id="reg" action="userreg2.php">
+         <div id="span">First Name</div><input class="form-control" type="text" id="fname" name="fname"><p id="chkfname" >Fill First Name</p><br />
+         <div id="span">Last Name</div><input class="form-control" type="text" id="lname" name="lname"><p id="chklname" >Fill Last Name</p><br />
+         <div id="span">Username</div><input class="form-control" type="text" id="uname" name="username"><p id="chkuser" style="color:red;display:none;" >Fill user Name</p><br />
+         <div id="span">Phone Number</div><input class="form-control" type="text" id="pn" name="phone"><p id="chkpn" >Fill phone number</p><br />
+         <div id="span">Password</div><input class="form-control" type="password" id="pass"><br />
+         <div id="span">Confirm Password</div><input name="pass" class="form-control" type="password" id="cpass"><p id="match" >Password matched.</p><br />
+         <hr /><button class="btn btn-danger" onclick="myfun()" name="btn" type="button" style="margin-left:33%;width:30%;">
+         SIGN UP  <i style="font-size:16px" class="fa">&#xf054;</i></button>
+      </form>
+      <hr /><button class="btn btn-light" onclick="window.location.reload()">Clear All</button>
+      <a class="btn btn-light" href="userlogin1.html">Already SignUP!!Login here</a>
+      <br /><hr />
+   </div>
+   <script>
+      function myfun()
+      {
+         var ch1=false,ch2=false,ch3=false,ch4=false,ch5=false,ch6=false;
+         var uname=document.getElementById("uname").value;
+         var chkuname=document.getElementById("chkuser");
+         if(uname=="")
+         {
+            chkuname.style.display='inline-block';
+         }
+         else
+         {
+            ch6=true;
+            chkuname.style.display='none';
+         }
+      
+         var fname=document.getElementById("fname").value;
+         var chkfname=document.getElementById("chkfname");
+         var str=new RegExp(/[0-9]/);
+         var forfname=str.test(fname);
+         if(forfname==true)
+         {
+            chkfname.innerHTML="Only alphabets allowed.";
+            chkfname.style.display='inline-block';
+         }
+         else if(fname=="")
+         {
+            chkfname.innerHTML="Fill First Name";
+            chkfname.style.display='inline-block';
+         }
+         else
+         {
+            ch1=true;
+            chkfname.style.display='none';
+         }
+      
+         var lname=document.getElementById("lname").value;
+         var chklname=document.getElementById("chklname");
+         var str2=new RegExp(/[0-9]/);
+         var forlname=str2.test(lname);
+         if(forlname==true)
+         {
+            chklname.innerHTML="Only alphabets allowed.";
+            chklname.style.display='inline-block';
+         }
+         else if(lname=="")
+         {
+            chklname.style.display='inline-block';
+         }   
+         else 
+         {
+            ch2=true;
+            chklname.style.display='none';
+         }
+      
+         var pn=document.getElementById("pn").value;
+         var chkpn=document.getElementById("chkpn");
+         var forpn= new RegExp (/(^[0-9]{3})+([0-9]{8})+$/);
+         var seeme=forpn.test(pn);
+         if(seeme!=true)
+         {
+            chkpn.innerHTML="Enter Phone Number (09xxxxxxxxx)";
+            chkpn.style.display='inline-block';
+         }else if(pn=="")
+         {
+            chkpn.innerHTML="Fill Phone Number";
+            chkpn.style.display='inline-block';
+         }
+         else 
+         {
+            ch4=true;
+            chkpn.style.display='none';
+         }
+      
+         var pass=document.getElementById("pass").value;
+         var cpass=document.getElementById("cpass").value;
+         var spass=document.getElementById("match");
+         if(pass=="")
+         {
+            
+            spass.innerHTML="Fill password";
+            spass.style.display='inline-block';
+         }
+         else
+         {
+            if(pass==cpass)
+            {
+               ch5=true;
+               spass.style.display='inline-block';
+               spass.innerHTML="Password matched";
+            }
+            else
+            {
+               spass.style.display='inline-block';
+               spass.innerHTML="Password NOT matched";
+            }
+         }
+         if(ch1==true&&ch2==true&&ch4==true&&ch5==true&&ch6==true){
+            document.getElementById("reg").submit();
+         }
+      }
+   </script>
+</body>
+</html>

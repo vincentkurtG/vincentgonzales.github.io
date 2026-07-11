@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="main.css">
+    <title>Welcome to SunSeaMoon</title>
+
+    <style>
+        .navbar-brand {
+            color: #000000;
+            font-size: 34px;
+            font-weight: bold;
+        }
+        .welcome {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            background-color: #ffffff00;
+            padding: 50px;
+            border: 1px solid #ffffff;
+            text-align: center;
+        }
+        .welcome h3 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+        }
+    </style>
+
+    <script>
+        function myfun() {
+            var guidebutton = document.getElementById("butn");
+            var guidelines = document.getElementById('guidelines');
+            if (guidebutton.value == "Click to see guidelines") {
+                guidelines.style.display = 'block';
+                guidebutton.value = 'Click to Hide guidelines';
+            } else if (guidebutton.value == "Click to Hide guidelines") {
+                guidelines.style.display = 'none';
+                guidebutton.value = 'Click to see guidelines';
+            }
+        }
+    </script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="index.html">San Simon Pampanga Blotter App</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="userlogin1.html">User Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="userreg1.html">User Registration</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="adminlogin1.html">ADMIN</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="history.html">History</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="demo" class="carousel slide" data-ride="carousel">
+        <!-- Indicators -->
+        <ul class="carousel-indicators">
+            <li data-target="#demo" data-slide-to="0" class="active"></li>
+            <li data-target="#demo" data-slide-to="1"></li>
+            <li data-target="#demo" data-slide-to="2"></li>
+        </ul>
+
+        <!-- The slideshow -->
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="images/1.jpg" alt="Los Angeles" class="d-block w-100" style="object-fit: cover; height: 100vh;">
+            </div>
+            <div class="carousel-item">
+                <img src="images/2.jpg" alt="Chicago" class="d-block w-100" style="object-fit: cover; height: 100vh;">
+            </div>
+            <div class="carousel-item">
+                <img src="images/3.jpeg" alt="New York" class="d-block w-100" style="object-fit: cover; height: 100vh;">
+            </div>
+        </div>
+
+        <!-- Left and right controls -->
+        <a class="carousel-control-prev" href="#demo" data-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </a>
+        <a class="carousel-control-next" href="#demo" data-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </a>
+    </div>
+
+    <div class="container welcome">
+        <h3>Welcome To Barangay Blotter</h3>
+        <div class="guide" style="border: 1px solid #999; padding: 10px; background-color: #f0f0f0;">
+            <p>
+                If you want to complain, start by signing up in the <a href="userreg1.html">User registration</a>. <br>
+                After registration, log in to <a href="userlogin1.html">User Login</a>. <br>
+                Next, input your personal details. In the complaint section, choose the complaint type and subtype. <br>
+                Once you've written your complaint, send it in, and then await a response. <br>
+                On your dashboard, you can check the status of your complaint. <br>
+                If you wish to log out, you can find the Logout button located in the upper-right corner.
+            </p>
+        </div>
+    </div>
+
+    <footer style="margin-top: 295px; text-align: center; background-color: #333; color: #fff; padding: 10px;">
+        &copy; 2023 San Simon Pampanga Blotter App
+    </footer>
+</body>
+</html>
